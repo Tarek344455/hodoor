@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tarek344455.github.io/hodoor/sitemap.xml

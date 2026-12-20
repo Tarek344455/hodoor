@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>اطلب موقعك — حضور</title>
+<meta name="description" content="أنشئ طلب موقع لنشاطك خلال دقيقتين: اختر الباقة، اكتب البيانات، وادفع عبر إنستاباي.">
+<meta name="theme-color" content="#0f1c1a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">ح</span> حضور</a>
+    <nav class="nav" aria-label="القائمة">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#plans">الأسعار</a>
+      <a href="status.html">متابعة طلب</a>
+    </nav>
+  </div>
+</header>
+
+<main id="order-page">
+  <div class="wrap page-head">
+    <h1>اطلب موقعك</h1>
+    <p>دقيقتين كتابة ودفع واحد — وموقعك يظهر على الإنترنت.</p>
+  </div>
+
+  <div class="wrap order-wrap">
+    <div>
+      <div id="resume-box" class="resume hidden"></div>
+
+      <div id="stage-form">
+        <form id="order-form" class="panel" novalidate>
+          <h2>1. اختار الباقة</h2>
+          <p>كل الباقات دفعة واحدة وبدون اشتراك شهري.</p>
+          <div class="plan-opts">
+            <label class="plan-opt">
+              <input type="radio" name="plan" value="basic">
+              <span class="pname">أساسي</span>
+              <span class="pprice">690 جنيه</span>
+              <span class="pdesc">موقع احترافي كامل على رابط جاهز.</span>
+            </label>
+            <label class="plan-opt">
+              <input type="radio" name="plan" value="pro" checked>
+              <span class="pname">احترافي</span>
+              <span class="pprice">1190 جنيه</span>
+              <span class="pdesc">الموقع + محتوى نشر 30 يوم (بوستات، جوجل، ردود واتساب).</span>
+            </label>
+            <label class="plan-opt">
+              <input type="radio" name="plan" value="growth">
+              <span class="pname">نمو</span>
+              <span class="pprice">1790 جنيه</span>
+              <span class="pdesc">كل مميزات احترافي + خطة نمو 30 يوم (عروض، ستوري، جدول نشر).</span>
+            </label>
+          </div>
+
+          <h3>2. بيانات نشاطك</h3>
+          <div class="field">
+            <label for="f-name">اسم النشاط</label>
+            <input id="f-name" name="business_name" required maxlength="80" placeholder="مثال: عيادة الياسمين للأسنان" autocomplete="organization">
+          </div>
+          <div class="grid-2" style="gap:12px">
+            <div class="field">
+              <label for="f-cat">نوع النشاط</label>
+              <select id="f-cat" name="category" required>
+                <option value="">اختار النوع…</option>
+                <option value="clinic">عيادة أو مركز طبي</option>
+                <option value="cafe">كافيه أو مطعم</option>
+                <option value="gym">جيم أو مركز رياضي</option>
+                <option value="phone">موبايلات وصيانة</option>
+                <option value="ac">تكييفات وتبريد</option>
+                <option value="nursery">حضانة أو تعليم أطفال</option>
+                <option value="realestate">عقارات</option>
+                <option value="furniture">أثاث ومطابخ</option>
+                <option value="pharmacy">صيدلية</option>
+                <option value="beauty">صالون وتجميل</option>
+                <option value="events">قاعة ومناسبات</option>
+                <option value="generic">نشاط آخر</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-area">المدينة / المنطقة</label>
+              <input id="f-area" name="area" required maxlength="50" placeholder="مثال: كفر الشيخ">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-address">العنوان بالتفصيل <small>(اختياري)</small></label>
+            <input id="f-address" name="address" maxlength="140" placeholder="مثال: شارع الجيش، أمام ميدان الساعة">
+          </div>
+          <div class="grid-2" style="gap:12px">
+            <div class="field">
+              <label for="f-phone">رقم التليفون / واتساب</label>
+              <input id="f-phone" name="phone" inputmode="tel" required maxlength="20" placeholder="01012345678" autocomplete="tel">
+              <span class="hint">هيظهر على موقعك كزر واتساب.</span>
+            </div>
+            <div class="field">
+              <label for="f-hours">مواعيد العمل <small>(اختياري)</small></label>
+              <input id="f-hours" name="hours_main" maxlength="80" placeholder="مثال: 10 صباحًا — 11 مساءً">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-fri">مواعيد الجمعة <small>(اختياري)</small></label>
+            <input id="f-fri" name="hours_fri" maxlength="80" placeholder="مثال: 2 عصرًا — 11 مساءً">
+          </div>
+          <div class="field">
+            <label for="f-notes">ملاحظات أو طلبات خاصة <small>(اختياري)</small></label>
+            <textarea id="f-notes" name="notes" maxlength="400" placeholder="مثال: اكتب عرض الشهر، أو أضف اسم الطبيب"></textarea>
+          </div>
+
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div id="order-error" class="error" role="alert"></div>
+
+          <div class="summary">
+            <div class="row"><span>الباقة</span><span id="summary-plan"></span></div>
+            <div class="row"><span>الإجمالي</span><b id="summary-price"></b></div>
+          </div>
+
+          <button id="order-submit" class="btn btn-gold" type="submit" style="width:100%;margin-top:14px">إنشاء الطلب والمتابعة للدفع</button>
+          <p class="hint" style="margin-top:10px">بعد الإنشاء هيظهر لك مبلغ محدد بالظبط (بالقرش) — ده اللي بتدفعه عشان نعرف تحويلك.</p>
+        </form>
+      </div>
+
+      <div id="stage-pay" class="hidden">
+        <div class="panel">
+          <h2>الخطوة 2: ادفع عبر إنستاباي</h2>
+          <p>حوّل المبلغ المحدد بالظبط لحساب إنستاباي الظاهر تحت. الكسور (آخر رقمين) بتخص طلبك لوحده.</p>
+
+          <div class="amount-box">
+            <div class="lbl">المبلغ المطلوب بالظبط</div>
+            <div class="amt">
+              <span dir="ltr" id="pay-amount"></span>
+              <small>جنيه</small>
+              <button type="button" data-copy-target="#pay-amount" data-copy-msg="تم نسخ المبلغ">نسخ</button>
+            </div>
+            <div class="amt-note">حوّل نفس المبلغ بالقرش — أي مبلغ مختلف مش هيتحقق آليًا.</div>
+          </div>
+
+          <div class="pay-grid">
+            <div class="paybox">
+              <div class="copyrow">
+                <div><div class="k">رقم الطلب</div><div class="v" id="pay-order-id"></div></div>
+              </div>
+              <div class="copyrow">
+                <div style="min-width:0"><div class="k">رابط الدفع إنستاباي</div><div class="v" id="pay-link"></div></div>
+                <button type="button" id="copy-link" data-copy="">نسخ</button>
+              </div>
+              <div class="copyrow">
+                <div style="min-width:0"><div class="k">حساب إنستاباي</div><div class="v" id="pay-handle"></div></div>
+                <button type="button" id="copy-handle" data-copy="">نسخ</button>
+              </div>
+              <div class="copyrow">
+                <div><div class="k">رقم الموبايل</div><div class="v" id="pay-phone"></div></div>
+                <button type="button" id="copy-phone" data-copy="">نسخ</button>
+              </div>
+              <div class="copyrow">
+                <div><div class="k">اسم المستلم</div><div class="v" id="pay-name" style="font-family:inherit;direction:rtl"></div></div>
+              </div>
+              <a class="btn btn-gold" style="width:100%;margin-top:12px" href="https://ipn.eg/S/khaled-elsharnopy/instapay/1qHYN7" target="_blank" rel="noopener">افتح إنستاباي وادفع</a>
+            </div>
+            <div class="qr">
+              <img src="assets/instapay-qr.png" alt="كود QR لرابط الدفع إنستاباي" width="370" height="370">
+              <p>أو امسح الكود من تطبيق إنستاباي</p>
+            </div>
+          </div>
+
+          <ol class="ol">
+            <li>افتح تطبيق إنستاباي واختار تحويل لحساب <b dir="ltr">khaled-elsharnopy@instapay</b> أو امسح الكود.</li>
+            <li>حوّل <b>المبلغ المحدد فوق بالظبط</b> (بالقرش زي ما هو).</li>
+            <li>خد لقطة شاشة لإشعار التحويل وانسخ رقم العملية / المرجع.</li>
+            <li>ارفع اللقطة واكتب المرجع في النموذج تحت.</li>
+          </ol>
+
+          <h3>الخطوة 3: ارفع إشعار التحويل</h3>
+          <form id="pay-form" novalidate>
+            <div class="field">
+              <label for="pay-ref">رقم العملية / المرجع من إشعار إنستاباي</label>
+              <input id="pay-ref" name="payment_ref" required maxlength="64" autocomplete="off" placeholder="مثال: 123456789012">
+            </div>
+            <div class="field">
+              <label for="pay-file">صورة إشعار التحويل</label>
+              <input id="pay-file" type="file" name="receipt" accept="image/png,image/jpeg,image/webp" required>
+              <span class="hint">لقطة شاشة واضحة من إنستاباي (PNG أو JPG).</span>
+            </div>
+            <div id="pay-msg" class="form-msg"></div>
+            <button id="pay-submit" class="btn btn-ink" type="submit" style="width:100%;margin-top:10px">إرسال الإيصال والتحقق</button>
+          </form>
+          <p class="foot-note">بعد التحقق، الموقع يتجهز وينشر تلقائيًا وتظهر حالة الطلب تحت. تقدر ترجع لصفحة المتابعة في أي وقت من <a id="open-status" href="status.html">رابط الطلب</a>.</p>
+        </div>
+      </div>
+
+      <div id="stage-status" class="hidden">
+        <div class="panel" id="st-panel">
+          <div class="status-box">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <h2 style="font-size:18px;margin:0">حالة الطلب <span id="st-pill" class="pill">جاري التحديث…</span></h2>
+              <p class="hint">رقم الطلب: <span class="order-id" id="st-order-id"></span></p>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="row"><span>الباقة</span><span id="st-plan"></span></div>
+            <div class="row"><span>النشاط</span><span id="st-name"></span></div>
+            <div class="row"><span>المبلغ</span><b id="st-amount"></b></div>
+          </div>
+          <div id="st-error" class="error hidden" role="alert"></div>
+          <div id="st-wait" class="hidden">
+            <p class="hint" style="margin-top:10px">إحنا مستنيين إشعار الدفع. لو خلصت التحويل، ارفع صورة الإشعار من صفحة الطلب.</p>
+          </div>
+          <div id="st-review" class="hidden">
+            <div class="error show" style="display:block;margin-top:12px">صورة الإشعار اللي وصلت مش واضحة كفاية للتحقق الآلي. ارفع لقطة شاشة أوضح من إنستاباي (المبلغ ورقم المرجع ظاهرين) وهتتراجع فورًا.</div>
+            <form id="reupload-form" novalidate style="margin-top:12px">
+              <div class="field">
+                <label>رقم العملية / المرجع</label>
+                <input name="payment_ref" required maxlength="64" autocomplete="off">
+              </div>
+              <div class="field">
+                <label>صورة الإشعار</label>
+                <input type="file" name="receipt" accept="image/png,image/jpeg,image/webp" required>
+              </div>
+              <div id="reupload-msg" class="form-msg"></div>
+              <button id="reupload-submit" class="btn btn-ink" type="submit" style="width:100%">إرسال الصورة الأوضح</button>
+            </form>
+          </div>
+          <div id="st-paid-info" class="hidden">
+            <p class="hint" style="margin-top:10px">تم تأكيد استلام المبلغ. جاري تجهيز الموقع — الصفحة هتتحدث لوحدها.</p>
+          </div>
+          <div id="st-link-box" class="deliver hidden">
+            <h3>موقعك جاهز 🎉</h3>
+            <p style="word-break:break-all"><a id="st-link" href="#" target="_blank" rel="noopener" style="color:#17583c;font-weight:700"></a></p>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy-target="#st-link" data-copy-msg="تم نسخ الرابط">نسخ الرابط</button>
+          </div>
+          <div id="st-deliver" class="hidden">
+            <div class="kit" id="kit-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2 style="font-size:18px">هتستلم إيه؟</h2>
+        <ul class="mini-list">
+          <li>موقع كامل على رابط جاهز للمشاركة</li>
+          <li>خدماتك وأسعارك ومواعيدك وعنوانك</li>
+          <li>زر واتساب مباشر على رقمك</li>
+          <li>عنوان ووصف وبيانات منظمة لجوجل</li>
+          <li>ملف المحتوى حسب الباقة (احترافي ونمو)</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h2 style="font-size:18px">الدفع والتحقق</h2>
+        <ul class="mini-list">
+          <li>الدفع عبر إنستاباي فقط حاليًا</li>
+          <li>مبلغ فريد بالقرش لكل طلب</li>
+          <li>التحقق من الإيصال تلقائيًا</li>
+          <li>بدون اشتراك شهري</li>
+        </ul>
+        <p class="hint" style="margin-top:10px">لو مقدرناش نسلم الموقع بعد الدفع، المبلغ يترجع كامل. <a href="index.html#support">تواصل معنا</a>.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 حضور — مواقع جاهزة للأنشطة المصرية.</div>
+    <nav aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="status.html">متابعة طلب</a>
+      <a href="terms.html">الشروط</a>
+      <a href="privacy.html">الخصوصية</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

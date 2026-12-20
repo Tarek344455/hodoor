@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>متابعة طلب — حضور</title>
+<meta name="description" content="تابع حالة طلب موقعك: الدفع، التحقق، والتسليم.">
+<meta name="theme-color" content="#0f1c1a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">ح</span> حضور</a>
+    <nav class="nav" aria-label="القائمة">
+      <a href="index.html">الرئيسية</a>
+      <a href="order.html">اطلب موقعك</a>
+      <a href="index.html#plans">الأسعار</a>
+    </nav>
+  </div>
+</header>
+
+<main id="status-page">
+  <div class="wrap page-head">
+    <h1>متابعة الطلب</h1>
+    <p>من هنا تشوف حالة الدفع والتسليم، وتستلم رابط موقعك.</p>
+  </div>
+
+  <div class="wrap order-wrap">
+    <div>
+      <div id="status-error" class="error hidden" role="alert"></div>
+
+      <div id="status-empty">
+        <form id="lookup-form" class="panel" novalidate>
+          <h2>افتح طلبك</h2>
+          <p>لو عندك رابط المتابعة اللي ظهر وقت الطلب، افتحه مباشرة. أو اكتب البيانات تحت.</p>
+          <div class="field">
+            <label for="l-id">رقم الطلب</label>
+            <input id="l-id" name="order_id" required placeholder="HD-XXXXXXXX" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="l-token">كود المتابعة</label>
+            <input id="l-token" name="token" required autocomplete="off">
+            <span class="hint">موجود في آخر رابط المتابعة بعد علامة <span dir="ltr">#</span>.</span>
+          </div>
+          <button class="btn btn-gold" type="submit" style="width:100%;margin-top:12px">عرض حالة الطلب</button>
+        </form>
+      </div>
+
+      <div id="status-main" class="hidden">
+        <div class="panel" id="st-panel">
+          <div class="status-box">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <h2 style="font-size:18px;margin:0">حالة الطلب <span id="st-pill" class="pill">جاري التحديث…</span></h2>
+              <p class="hint">رقم الطلب: <span class="order-id" id="st-order-id"></span></p>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="row"><span>الباقة</span><span id="st-plan"></span></div>
+            <div class="row"><span>النشاط</span><span id="st-name"></span></div>
+            <div class="row"><span>المبلغ</span><b id="st-amount"></b></div>
+          </div>
+          <div id="st-wait" class="hidden">
+            <p class="hint" style="margin-top:10px">لسه مستنيين إشعار الدفع. لو خلصت التحويل، افتح صفحة الطلب من نفس الجهاز وارفع صورة الإشعار.</p>
+            <a class="btn btn-gold btn-sm" href="order.html" style="margin-top:10px">فتح صفحة الطلب</a>
+          </div>
+          <div id="st-review" class="hidden">
+            <div class="error show" style="display:block;margin-top:12px">صورة الإشعار اللي وصلت مش واضحة كفاية للتحقق الآلي. ارفع لقطة شاشة أوضح من إنستاباي (المبلغ ورقم المرجع ظاهرين) وهتتراجع فورًا.</div>
+            <form id="reupload-form" novalidate style="margin-top:12px">
+              <div class="field">
+                <label>رقم العملية / المرجع</label>
+                <input name="payment_ref" required maxlength="64" autocomplete="off">
+              </div>
+              <div class="field">
+                <label>صورة الإشعار</label>
+                <input type="file" name="receipt" accept="image/png,image/jpeg,image/webp" required>
+              </div>
+              <div id="reupload-msg" class="form-msg"></div>
+              <button id="reupload-submit" class="btn btn-ink" type="submit" style="width:100%">إرسال الصورة الأوضح</button>
+            </form>
+          </div>
+          <div id="st-paid-info" class="hidden">
+            <p class="hint" style="margin-top:10px">تم تأكيد استلام المبلغ. جاري تجهيز الموقع — الصفحة هتتحدث لوحدها.</p>
+          </div>
+          <div id="st-link-box" class="deliver hidden">
+            <h3>موقعك جاهز 🎉</h3>
+            <p style="word-break:break-all"><a id="st-link" href="#" target="_blank" rel="noopener" style="color:#17583c;font-weight:700"></a></p>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy-target="#st-link" data-copy-msg="تم نسخ الرابط">نسخ الرابط</button>
+          </div>
+          <div id="st-deliver" class="hidden">
+            <div class="kit" id="kit-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2 style="font-size:18px">حالات الطلب</h2>
+        <ul class="mini-list">
+          <li>بانتظار الدفع</li>
+          <li>تم استلام الإيصال وجاري التحقق</li>
+          <li>الإيصال غير واضح — ترفع صورة أوضح</li>
+          <li>تم تأكيد الدفع — جاري تجهيز الموقع</li>
+          <li>تم التسليم — رابط الموقع والمحتوى</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h2 style="font-size:18px">مشكلة؟</h2>
+        <p class="hint">لو حالة الطلب واقفة أو عندك سؤال، ابعت لنا من <a href="index.html#support">نموذج الدعم</a> واكتب رقم الطلب.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 حضور — مواقع جاهزة للأنشطة المصرية.</div>
+    <nav aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="order.html">اطلب موقعك</a>
+      <a href="terms.html">الشروط</a>
+      <a href="privacy.html">الخصوصية</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
