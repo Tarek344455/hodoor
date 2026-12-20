@@ -193,11 +193,12 @@
       ev.preventDefault();
       var btn = $("button[type=submit]", form);
       var box = $("#support-msg");
+      var fd = new FormData(form);
       var data = {
-        name: form.name ? form.name.value.trim() : "",
-        contact: form.contact ? form.contact.value.trim() : "",
-        message: form.message ? form.message.value.trim() : "",
-        website: form.website ? form.website.value : "",
+        name: String(fd.get("name") || "").trim(),
+        contact: String(fd.get("contact") || "").trim(),
+        message: String(fd.get("message") || "").trim(),
+        website: String(fd.get("website") || ""),
       };
       if (!data.contact || data.contact.length < 3) { showMsg(box, "اكتب رقم واتساب أو وسيلة تواصل", "bad"); return; }
       if (!data.message || data.message.length < 5) { showMsg(box, "اكتب رسالتك", "bad"); return; }
